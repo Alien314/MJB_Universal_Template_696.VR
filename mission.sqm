@@ -12,7 +12,7 @@ class EditorData
 	};
 	class ItemIDProvider
 	{
-		nextID=62139;
+		nextID=62147;
 	};
 	class MarkerIDProvider
 	{
@@ -20,14 +20,14 @@ class EditorData
 	};
 	class LayerIndexProvider
 	{
-		nextID=488;
+		nextID=490;
 	};
 	class Camera
 	{
-		pos[]={175.66512,34.503265,235.6553};
-		dir[]={-0.79768753,-0.59151381,-0.11788302};
-		up[]={-0.58518887,0.80626893,-0.086480387};
-		aside[]={-0.14620586,-9.7241718e-07,0.98930383};
+		pos[]={249.6445,44.782837,406.45169};
+		dir[]={-0.78316814,-0.59178132,0.19135806};
+		up[]={-0.57492429,0.80604994,0.14047568};
+		aside[]={0.23737469,-5.858019e-07,0.97151029};
 	};
 };
 binarizationWanted=0;
@@ -382,19 +382,6 @@ class CustomAttributes
 		name="TMF_ORBAT_Settings";
 		class Attribute0
 		{
-			property="TMF_ORBATTrackerCondition";
-			expression="false";
-			class Value
-			{
-				class data
-				{
-					singleType="STRING";
-					value="true";
-				};
-			};
-		};
-		class Attribute1
-		{
 			property="TMF_ORBATTracker";
 			expression="false";
 			class Value
@@ -403,6 +390,19 @@ class CustomAttributes
 				{
 					singleType="BOOL";
 					value=0;
+				};
+			};
+		};
+		class Attribute1
+		{
+			property="TMF_ORBATTrackerCondition";
+			expression="false";
+			class Value
+			{
+				class data
+				{
+					singleType="STRING";
+					value="true";
 				};
 			};
 		};
@@ -478,7 +478,7 @@ class CustomAttributes
 		};
 		nAttributes=2;
 	};
-	class Category5
+	class Category4
 	{
 		name="Multiplayer";
 		class Attribute0
@@ -520,7 +520,7 @@ class CustomAttributes
 		};
 		nAttributes=2;
 	};
-	class Category6
+	class Category5
 	{
 		name="Scenario";
 		class Attribute0
@@ -20469,7 +20469,7 @@ class Mission
 					dataType="Object";
 					class PositionInfo
 					{
-						position[]={194.22531,5.0014391,400.70691};
+						position[]={194.22501,5.0014391,400.707};
 						angles[]={0,1.5967145,0};
 					};
 					side="West";
@@ -20490,32 +20490,6 @@ class Mission
 					{
 						class Attribute0
 						{
-							property="TMF_SpecialistMarker";
-							expression="_this setVariable ['TMF_SpecialistMarker',_value,true];";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="["""",""""]";
-								};
-							};
-						};
-						class Attribute1
-						{
-							property="greenmag_main_MagSkillCoef";
-							expression="_this setVariable [""greenmag_main_MagSkillCoef"", parseNumber (_value toFixed 1), true]";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=0.60000002;
-								};
-							};
-						};
-						class Attribute2
-						{
 							property="TMF_assignGear_faction";
 							expression="false";
 							class Value
@@ -20527,10 +20501,10 @@ class Mission
 								};
 							};
 						};
-						class Attribute3
+						class Attribute1
 						{
-							property="TMF_assignGear_enabled";
-							expression="false";
+							property="zen_transform_widget_edenAllowUav";
+							expression="_this setVariable ['zen_transform_widget_edenAllowUav', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
 							class Value
 							{
 								class data
@@ -20540,85 +20514,7 @@ class Mission
 								};
 							};
 						};
-						class Attribute4
-						{
-							property="acre_sys_radio_edenSetup";
-							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
-								};
-							};
-						};
-						class Attribute5
-						{
-							property="ace_isEngineer";
-							expression="if !(_value == ([0, 1] select (_this getUnitTrait 'engineer')) || {_value == -1}) then {_this setVariable ['ace_isEngineer', _value, true]}";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=1;
-								};
-							};
-						};
-						class Attribute6
-						{
-							property="TMF_Channellist";
-							expression="_this setVariable ['TMF_Channellist',_value,true];";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[14]";
-								};
-							};
-						};
-						class Attribute7
-						{
-							property="pitch";
-							expression="_this setpitch _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=1.01;
-								};
-							};
-						};
-						class Attribute8
-						{
-							property="speaker";
-							expression="_this setspeaker _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="Male10ENG";
-								};
-							};
-						};
-						class Attribute9
-						{
-							property="TMF_assignGear_full";
-							expression="[_this,  _value] call TMF_assignGear_fnc_helper";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[""isr"",""player_loadout"",true]";
-								};
-							};
-						};
-						class Attribute10
+						class Attribute2
 						{
 							property="TMF_assignGear_role";
 							expression="false";
@@ -20631,7 +20527,215 @@ class Mission
 								};
 							};
 						};
-						nAttributes=11;
+						class Attribute3
+						{
+							property="face";
+							expression="_this setface _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="Face88";
+								};
+							};
+						};
+						class Attribute4
+						{
+							property="zen_transform_widget_edenAllowMan";
+							expression="_this setVariable ['zen_transform_widget_edenAllowMan', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute5
+						{
+							property="speaker";
+							expression="_this setspeaker _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="Male10ENG";
+								};
+							};
+						};
+						class Attribute6
+						{
+							property="zen_transform_widget_edenAllowShip";
+							expression="_this setVariable ['zen_transform_widget_edenAllowShip', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute7
+						{
+							property="TMF_SpecialistMarker";
+							expression="_this setVariable ['TMF_SpecialistMarker',_value,true];";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="["""",""""]";
+								};
+							};
+						};
+						class Attribute8
+						{
+							property="acre_sys_radio_edenSetup";
+							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+								};
+							};
+						};
+						class Attribute9
+						{
+							property="zen_transform_widget_edenAllowAir";
+							expression="_this setVariable ['zen_transform_widget_edenAllowAir', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute10
+						{
+							property="zen_transform_widget_edenAllowStatic";
+							expression="_this setVariable ['zen_transform_widget_edenAllowStatic', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute11
+						{
+							property="pitch";
+							expression="_this setpitch _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="SCALAR";
+									value=1.01;
+								};
+							};
+						};
+						class Attribute12
+						{
+							property="TMF_assignGear_enabled";
+							expression="false";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute13
+						{
+							property="zen_transform_widget_edenAllowArmor";
+							expression="_this setVariable ['zen_transform_widget_edenAllowArmor', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute14
+						{
+							property="zen_transform_widget_edenAllowCar";
+							expression="_this setVariable ['zen_transform_widget_edenAllowCar', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute15
+						{
+							property="greenmag_main_MagSkillCoef";
+							expression="_this setVariable [""greenmag_main_MagSkillCoef"", parseNumber (_value toFixed 1), true]";
+							class Value
+							{
+								class data
+								{
+									singleType="SCALAR";
+									value=0.60000002;
+								};
+							};
+						};
+						class Attribute16
+						{
+							property="TMF_assignGear_full";
+							expression="[_this,  _value] call TMF_assignGear_fnc_helper";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[""isr"",""player_loadout"",true]";
+								};
+							};
+						};
+						class Attribute17
+						{
+							property="TMF_Channellist";
+							expression="_this setVariable ['TMF_Channellist',_value,true];";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[14]";
+								};
+							};
+						};
+						class Attribute18
+						{
+							property="ace_isEngineer";
+							expression="if !(_value == ([0, 1] select (_this getUnitTrait 'engineer')) || {_value == -1}) then {_this setVariable ['ace_isEngineer', _value, true]}";
+							class Value
+							{
+								class data
+								{
+									singleType="SCALAR";
+									value=1;
+								};
+							};
+						};
+						nAttributes=19;
 					};
 				};
 			};
@@ -20708,7 +20812,7 @@ class Mission
 					dataType="Object";
 					class PositionInfo
 					{
-						position[]={186.48532,5.0014391,367.76208};
+						position[]={186.485,5.0014391,367.76199};
 						angles[]={0,1.5967145,0};
 					};
 					side="West";
@@ -20728,32 +20832,6 @@ class Mission
 					{
 						class Attribute0
 						{
-							property="TMF_SpecialistMarker";
-							expression="_this setVariable ['TMF_SpecialistMarker',_value,true];";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="["""",""""]";
-								};
-							};
-						};
-						class Attribute1
-						{
-							property="greenmag_main_MagSkillCoef";
-							expression="_this setVariable [""greenmag_main_MagSkillCoef"", parseNumber (_value toFixed 1), true]";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=0.60000002;
-								};
-							};
-						};
-						class Attribute2
-						{
 							property="TMF_assignGear_faction";
 							expression="false";
 							class Value
@@ -20761,14 +20839,14 @@ class Mission
 								class data
 								{
 									singleType="STRING";
-									value="rats";
+									value="player_loadout";
 								};
 							};
 						};
-						class Attribute3
+						class Attribute1
 						{
-							property="TMF_assignGear_enabled";
-							expression="false";
+							property="zen_transform_widget_edenAllowUav";
+							expression="_this setVariable ['zen_transform_widget_edenAllowUav', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
 							class Value
 							{
 								class data
@@ -20778,85 +20856,7 @@ class Mission
 								};
 							};
 						};
-						class Attribute4
-						{
-							property="acre_sys_radio_edenSetup";
-							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
-								};
-							};
-						};
-						class Attribute5
-						{
-							property="face";
-							expression="_this setface _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="Barklem";
-								};
-							};
-						};
-						class Attribute6
-						{
-							property="TMF_Channellist";
-							expression="_this setVariable ['TMF_Channellist',_value,true];";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[14]";
-								};
-							};
-						};
-						class Attribute7
-						{
-							property="pitch";
-							expression="_this setpitch _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=0.98000002;
-								};
-							};
-						};
-						class Attribute8
-						{
-							property="speaker";
-							expression="_this setspeaker _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="Male02ENG";
-								};
-							};
-						};
-						class Attribute9
-						{
-							property="TMF_assignGear_full";
-							expression="[_this,  _value] call TMF_assignGear_fnc_helper";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[""mrt"",""rats"",true]";
-								};
-							};
-						};
-						class Attribute10
+						class Attribute2
 						{
 							property="TMF_assignGear_role";
 							expression="false";
@@ -20869,7 +20869,202 @@ class Mission
 								};
 							};
 						};
-						nAttributes=11;
+						class Attribute3
+						{
+							property="face";
+							expression="_this setface _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="Barklem";
+								};
+							};
+						};
+						class Attribute4
+						{
+							property="zen_transform_widget_edenAllowMan";
+							expression="_this setVariable ['zen_transform_widget_edenAllowMan', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute5
+						{
+							property="speaker";
+							expression="_this setspeaker _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="Male02ENG";
+								};
+							};
+						};
+						class Attribute6
+						{
+							property="zen_transform_widget_edenAllowShip";
+							expression="_this setVariable ['zen_transform_widget_edenAllowShip', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute7
+						{
+							property="TMF_SpecialistMarker";
+							expression="_this setVariable ['TMF_SpecialistMarker',_value,true];";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="["""",""""]";
+								};
+							};
+						};
+						class Attribute8
+						{
+							property="acre_sys_radio_edenSetup";
+							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+								};
+							};
+						};
+						class Attribute9
+						{
+							property="zen_transform_widget_edenAllowAir";
+							expression="_this setVariable ['zen_transform_widget_edenAllowAir', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute10
+						{
+							property="zen_transform_widget_edenAllowStatic";
+							expression="_this setVariable ['zen_transform_widget_edenAllowStatic', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute11
+						{
+							property="pitch";
+							expression="_this setpitch _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="SCALAR";
+									value=0.98000002;
+								};
+							};
+						};
+						class Attribute12
+						{
+							property="TMF_assignGear_enabled";
+							expression="false";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute13
+						{
+							property="zen_transform_widget_edenAllowArmor";
+							expression="_this setVariable ['zen_transform_widget_edenAllowArmor', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute14
+						{
+							property="zen_transform_widget_edenAllowCar";
+							expression="_this setVariable ['zen_transform_widget_edenAllowCar', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute15
+						{
+							property="greenmag_main_MagSkillCoef";
+							expression="_this setVariable [""greenmag_main_MagSkillCoef"", parseNumber (_value toFixed 1), true]";
+							class Value
+							{
+								class data
+								{
+									singleType="SCALAR";
+									value=0.60000002;
+								};
+							};
+						};
+						class Attribute16
+						{
+							property="TMF_assignGear_full";
+							expression="[_this,  _value] call TMF_assignGear_fnc_helper";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[""mrt"",""player_loadout"",true]";
+								};
+							};
+						};
+						class Attribute17
+						{
+							property="TMF_Channellist";
+							expression="_this setVariable ['TMF_Channellist',_value,true];";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[14]";
+								};
+							};
+						};
+						nAttributes=18;
 					};
 				};
 				class Item1
@@ -20877,7 +21072,7 @@ class Mission
 					dataType="Object";
 					class PositionInfo
 					{
-						position[]={186.53342,5.0014391,365.58093};
+						position[]={186.533,5.0014391,365.58099};
 						angles[]={0,1.5967145,0};
 					};
 					side="West";
@@ -20896,32 +21091,6 @@ class Mission
 					{
 						class Attribute0
 						{
-							property="TMF_SpecialistMarker";
-							expression="_this setVariable ['TMF_SpecialistMarker',_value,true];";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="["""",""""]";
-								};
-							};
-						};
-						class Attribute1
-						{
-							property="greenmag_main_MagSkillCoef";
-							expression="_this setVariable [""greenmag_main_MagSkillCoef"", parseNumber (_value toFixed 1), true]";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=0.60000002;
-								};
-							};
-						};
-						class Attribute2
-						{
 							property="TMF_assignGear_faction";
 							expression="false";
 							class Value
@@ -20929,14 +21098,14 @@ class Mission
 								class data
 								{
 									singleType="STRING";
-									value="rats";
+									value="player_loadout";
 								};
 							};
 						};
-						class Attribute3
+						class Attribute1
 						{
-							property="TMF_assignGear_enabled";
-							expression="false";
+							property="zen_transform_widget_edenAllowUav";
+							expression="_this setVariable ['zen_transform_widget_edenAllowUav', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
 							class Value
 							{
 								class data
@@ -20946,72 +21115,7 @@ class Mission
 								};
 							};
 						};
-						class Attribute4
-						{
-							property="acre_sys_radio_edenSetup";
-							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
-								};
-							};
-						};
-						class Attribute5
-						{
-							property="TMF_Channellist";
-							expression="_this setVariable ['TMF_Channellist',_value,true];";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[]";
-								};
-							};
-						};
-						class Attribute6
-						{
-							property="pitch";
-							expression="_this setpitch _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=0.98000002;
-								};
-							};
-						};
-						class Attribute7
-						{
-							property="speaker";
-							expression="_this setspeaker _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="Male05ENG";
-								};
-							};
-						};
-						class Attribute8
-						{
-							property="TMF_assignGear_full";
-							expression="[_this,  _value] call TMF_assignGear_fnc_helper";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[""amrt"",""rats"",true]";
-								};
-							};
-						};
-						class Attribute9
+						class Attribute2
 						{
 							property="TMF_assignGear_role";
 							expression="false";
@@ -21024,7 +21128,202 @@ class Mission
 								};
 							};
 						};
-						nAttributes=10;
+						class Attribute3
+						{
+							property="face";
+							expression="_this setface _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="Face87";
+								};
+							};
+						};
+						class Attribute4
+						{
+							property="zen_transform_widget_edenAllowMan";
+							expression="_this setVariable ['zen_transform_widget_edenAllowMan', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute5
+						{
+							property="speaker";
+							expression="_this setspeaker _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="Male05ENG";
+								};
+							};
+						};
+						class Attribute6
+						{
+							property="zen_transform_widget_edenAllowShip";
+							expression="_this setVariable ['zen_transform_widget_edenAllowShip', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute7
+						{
+							property="TMF_SpecialistMarker";
+							expression="_this setVariable ['TMF_SpecialistMarker',_value,true];";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="["""",""""]";
+								};
+							};
+						};
+						class Attribute8
+						{
+							property="acre_sys_radio_edenSetup";
+							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+								};
+							};
+						};
+						class Attribute9
+						{
+							property="zen_transform_widget_edenAllowAir";
+							expression="_this setVariable ['zen_transform_widget_edenAllowAir', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute10
+						{
+							property="zen_transform_widget_edenAllowStatic";
+							expression="_this setVariable ['zen_transform_widget_edenAllowStatic', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute11
+						{
+							property="pitch";
+							expression="_this setpitch _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="SCALAR";
+									value=0.98000002;
+								};
+							};
+						};
+						class Attribute12
+						{
+							property="TMF_assignGear_enabled";
+							expression="false";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute13
+						{
+							property="zen_transform_widget_edenAllowArmor";
+							expression="_this setVariable ['zen_transform_widget_edenAllowArmor', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute14
+						{
+							property="zen_transform_widget_edenAllowCar";
+							expression="_this setVariable ['zen_transform_widget_edenAllowCar', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute15
+						{
+							property="greenmag_main_MagSkillCoef";
+							expression="_this setVariable [""greenmag_main_MagSkillCoef"", parseNumber (_value toFixed 1), true]";
+							class Value
+							{
+								class data
+								{
+									singleType="SCALAR";
+									value=0.60000002;
+								};
+							};
+						};
+						class Attribute16
+						{
+							property="TMF_assignGear_full";
+							expression="[_this,  _value] call TMF_assignGear_fnc_helper";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[""amrt"",""player_loadout"",true]";
+								};
+							};
+						};
+						class Attribute17
+						{
+							property="TMF_Channellist";
+							expression="_this setVariable ['TMF_Channellist',_value,true];";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[]";
+								};
+							};
+						};
+						nAttributes=18;
 					};
 				};
 			};
@@ -22332,7 +22631,7 @@ class Mission
 								class data
 								{
 									singleType="STRING";
-									value="rats";
+									value="player_loadout";
 								};
 							};
 						};
@@ -22527,7 +22826,7 @@ class Mission
 								class data
 								{
 									singleType="STRING";
-									value="[""sfsl"",""rats"",true]";
+									value="[""sfsl"",""player_loadout"",true]";
 								};
 							};
 						};
@@ -22548,240 +22847,6 @@ class Mission
 					};
 				};
 				class Item1
-				{
-					dataType="Object";
-					class PositionInfo
-					{
-						position[]={129.002,5.0014391,373.36697};
-						angles[]={0,1.5464665,0};
-					};
-					side="West";
-					flags=5;
-					class Attributes
-					{
-						rank="SERGEANT";
-						description="Pathfinder Medic";
-						isPlayable=1;
-						class Inventory
-						{
-						};
-					};
-					id=61375;
-					type="B_recon_TL_F";
-					class CustomAttributes
-					{
-						class Attribute0
-						{
-							property="TMF_assignGear_faction";
-							expression="false";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="rats";
-								};
-							};
-						};
-						class Attribute1
-						{
-							property="zen_transform_widget_edenAllowUav";
-							expression="_this setVariable ['zen_transform_widget_edenAllowUav', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
-							class Value
-							{
-								class data
-								{
-									singleType="BOOL";
-									value=1;
-								};
-							};
-						};
-						class Attribute2
-						{
-							property="TMF_assignGear_role";
-							expression="false";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="sfmed";
-								};
-							};
-						};
-						class Attribute3
-						{
-							property="face";
-							expression="_this setface _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="";
-								};
-							};
-						};
-						class Attribute4
-						{
-							property="zen_transform_widget_edenAllowMan";
-							expression="_this setVariable ['zen_transform_widget_edenAllowMan', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
-							class Value
-							{
-								class data
-								{
-									singleType="BOOL";
-									value=1;
-								};
-							};
-						};
-						class Attribute5
-						{
-							property="speaker";
-							expression="_this setspeaker _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="Male10ENG";
-								};
-							};
-						};
-						class Attribute6
-						{
-							property="zen_transform_widget_edenAllowShip";
-							expression="_this setVariable ['zen_transform_widget_edenAllowShip', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
-							class Value
-							{
-								class data
-								{
-									singleType="BOOL";
-									value=1;
-								};
-							};
-						};
-						class Attribute7
-						{
-							property="TMF_SpecialistMarker";
-							expression="_this setVariable ['TMF_SpecialistMarker',_value,true];";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="["""",""""]";
-								};
-							};
-						};
-						class Attribute8
-						{
-							property="acre_sys_radio_edenSetup";
-							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
-								};
-							};
-						};
-						class Attribute9
-						{
-							property="zen_transform_widget_edenAllowAir";
-							expression="_this setVariable ['zen_transform_widget_edenAllowAir', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
-							class Value
-							{
-								class data
-								{
-									singleType="BOOL";
-									value=1;
-								};
-							};
-						};
-						class Attribute10
-						{
-							property="zen_transform_widget_edenAllowStatic";
-							expression="_this setVariable ['zen_transform_widget_edenAllowStatic', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
-							class Value
-							{
-								class data
-								{
-									singleType="BOOL";
-									value=1;
-								};
-							};
-						};
-						class Attribute11
-						{
-							property="pitch";
-							expression="_this setpitch _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=1.01;
-								};
-							};
-						};
-						class Attribute12
-						{
-							property="TMF_assignGear_enabled";
-							expression="false";
-							class Value
-							{
-								class data
-								{
-									singleType="BOOL";
-									value=1;
-								};
-							};
-						};
-						class Attribute13
-						{
-							property="zen_transform_widget_edenAllowArmor";
-							expression="_this setVariable ['zen_transform_widget_edenAllowArmor', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
-							class Value
-							{
-								class data
-								{
-									singleType="BOOL";
-									value=1;
-								};
-							};
-						};
-						class Attribute14
-						{
-							property="zen_transform_widget_edenAllowCar";
-							expression="_this setVariable ['zen_transform_widget_edenAllowCar', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
-							class Value
-							{
-								class data
-								{
-									singleType="BOOL";
-									value=1;
-								};
-							};
-						};
-						class Attribute15
-						{
-							property="TMF_assignGear_full";
-							expression="[_this,  _value] call TMF_assignGear_fnc_helper";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[""sfmed"",""rats"",true]";
-								};
-							};
-						};
-						nAttributes=16;
-					};
-				};
-				class Item2
 				{
 					dataType="Object";
 					class PositionInfo
@@ -22815,7 +22880,7 @@ class Mission
 								class data
 								{
 									singleType="STRING";
-									value="rats";
+									value="player_loadout";
 								};
 							};
 						};
@@ -23010,7 +23075,7 @@ class Mission
 								class data
 								{
 									singleType="STRING";
-									value="[""sfsl"",""rats"",true]";
+									value="[""sfsl"",""player_loadout"",true]";
 								};
 							};
 						};
@@ -23030,7 +23095,7 @@ class Mission
 						nAttributes=17;
 					};
 				};
-				class Item3
+				class Item2
 				{
 					dataType="Object";
 					class PositionInfo
@@ -23039,18 +23104,15 @@ class Mission
 						angles[]={0,1.5464665,0};
 					};
 					side="West";
-					flags=5;
+					flags=4;
 					class Attributes
 					{
 						rank="SERGEANT";
 						description="Pathfinder Machinegunner";
 						isPlayable=1;
-						class Inventory
-						{
-						};
 					};
-					id=61377;
-					type="B_recon_TL_F";
+					id=62139;
+					type="B_recon_exp_F";
 					class CustomAttributes
 					{
 						class Attribute0
@@ -23062,7 +23124,7 @@ class Mission
 								class data
 								{
 									singleType="STRING";
-									value="rats";
+									value="player_loadout";
 								};
 							};
 						};
@@ -23257,7 +23319,238 @@ class Mission
 								class data
 								{
 									singleType="STRING";
-									value="[""sfar"",""rats"",true]";
+									value="[""sfar"",""player_loadout"",true]";
+								};
+							};
+						};
+						nAttributes=16;
+					};
+				};
+				class Item3
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={129.002,5.0014391,373.36697};
+						angles[]={0,1.5464665,0};
+					};
+					side="West";
+					flags=4;
+					class Attributes
+					{
+						rank="SERGEANT";
+						description="Pathfinder Medic";
+						isPlayable=1;
+					};
+					id=62144;
+					type="B_recon_medic_F";
+					class CustomAttributes
+					{
+						class Attribute0
+						{
+							property="TMF_assignGear_faction";
+							expression="false";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="player_loadout";
+								};
+							};
+						};
+						class Attribute1
+						{
+							property="zen_transform_widget_edenAllowUav";
+							expression="_this setVariable ['zen_transform_widget_edenAllowUav', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute2
+						{
+							property="TMF_assignGear_role";
+							expression="false";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="sfmed";
+								};
+							};
+						};
+						class Attribute3
+						{
+							property="face";
+							expression="_this setface _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="";
+								};
+							};
+						};
+						class Attribute4
+						{
+							property="zen_transform_widget_edenAllowMan";
+							expression="_this setVariable ['zen_transform_widget_edenAllowMan', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute5
+						{
+							property="speaker";
+							expression="_this setspeaker _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="Male10ENG";
+								};
+							};
+						};
+						class Attribute6
+						{
+							property="zen_transform_widget_edenAllowShip";
+							expression="_this setVariable ['zen_transform_widget_edenAllowShip', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute7
+						{
+							property="TMF_SpecialistMarker";
+							expression="_this setVariable ['TMF_SpecialistMarker',_value,true];";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="["""",""""]";
+								};
+							};
+						};
+						class Attribute8
+						{
+							property="acre_sys_radio_edenSetup";
+							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+								};
+							};
+						};
+						class Attribute9
+						{
+							property="zen_transform_widget_edenAllowAir";
+							expression="_this setVariable ['zen_transform_widget_edenAllowAir', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute10
+						{
+							property="zen_transform_widget_edenAllowStatic";
+							expression="_this setVariable ['zen_transform_widget_edenAllowStatic', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute11
+						{
+							property="pitch";
+							expression="_this setpitch _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="SCALAR";
+									value=1.01;
+								};
+							};
+						};
+						class Attribute12
+						{
+							property="TMF_assignGear_enabled";
+							expression="false";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute13
+						{
+							property="zen_transform_widget_edenAllowArmor";
+							expression="_this setVariable ['zen_transform_widget_edenAllowArmor', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute14
+						{
+							property="zen_transform_widget_edenAllowCar";
+							expression="_this setVariable ['zen_transform_widget_edenAllowCar', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute15
+						{
+							property="TMF_assignGear_full";
+							expression="[_this,  _value] call TMF_assignGear_fnc_helper";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[""sfmed"",""player_loadout"",true]";
 								};
 							};
 						};
@@ -64413,7 +64706,7 @@ class Mission
 					dataType="Object";
 					class PositionInfo
 					{
-						position[]={193.26193,5.0014391,519.01062};
+						position[]={193.26199,5.0014391,519.01099};
 						angles[]={0,1.575212,0};
 					};
 					side="East";
@@ -64433,32 +64726,6 @@ class Mission
 					{
 						class Attribute0
 						{
-							property="TMF_SpecialistMarker";
-							expression="_this setVariable ['TMF_SpecialistMarker',_value,true];";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="["""",""""]";
-								};
-							};
-						};
-						class Attribute1
-						{
-							property="greenmag_main_MagSkillCoef";
-							expression="_this setVariable [""greenmag_main_MagSkillCoef"", parseNumber (_value toFixed 1), true]";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=0.60000002;
-								};
-							};
-						};
-						class Attribute2
-						{
 							property="TMF_assignGear_faction";
 							expression="false";
 							class Value
@@ -64466,14 +64733,14 @@ class Mission
 								class data
 								{
 									singleType="STRING";
-									value="rats";
+									value="player_loadout";
 								};
 							};
 						};
-						class Attribute3
+						class Attribute1
 						{
-							property="TMF_assignGear_enabled";
-							expression="false";
+							property="zen_transform_widget_edenAllowUav";
+							expression="_this setVariable ['zen_transform_widget_edenAllowUav', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
 							class Value
 							{
 								class data
@@ -64483,85 +64750,7 @@ class Mission
 								};
 							};
 						};
-						class Attribute4
-						{
-							property="acre_sys_radio_edenSetup";
-							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
-								};
-							};
-						};
-						class Attribute5
-						{
-							property="face";
-							expression="_this setface _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="Barklem";
-								};
-							};
-						};
-						class Attribute6
-						{
-							property="TMF_Channellist";
-							expression="_this setVariable ['TMF_Channellist',_value,true];";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[14]";
-								};
-							};
-						};
-						class Attribute7
-						{
-							property="pitch";
-							expression="_this setpitch _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=0.98000002;
-								};
-							};
-						};
-						class Attribute8
-						{
-							property="speaker";
-							expression="_this setspeaker _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="Male02ENG";
-								};
-							};
-						};
-						class Attribute9
-						{
-							property="TMF_assignGear_full";
-							expression="[_this,  _value] call TMF_assignGear_fnc_helper";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[""mrt"",""rats"",true]";
-								};
-							};
-						};
-						class Attribute10
+						class Attribute2
 						{
 							property="TMF_assignGear_role";
 							expression="false";
@@ -64574,7 +64763,202 @@ class Mission
 								};
 							};
 						};
-						nAttributes=11;
+						class Attribute3
+						{
+							property="face";
+							expression="_this setface _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="Barklem";
+								};
+							};
+						};
+						class Attribute4
+						{
+							property="zen_transform_widget_edenAllowMan";
+							expression="_this setVariable ['zen_transform_widget_edenAllowMan', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute5
+						{
+							property="speaker";
+							expression="_this setspeaker _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="Male02ENG";
+								};
+							};
+						};
+						class Attribute6
+						{
+							property="zen_transform_widget_edenAllowShip";
+							expression="_this setVariable ['zen_transform_widget_edenAllowShip', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute7
+						{
+							property="TMF_SpecialistMarker";
+							expression="_this setVariable ['TMF_SpecialistMarker',_value,true];";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="["""",""""]";
+								};
+							};
+						};
+						class Attribute8
+						{
+							property="acre_sys_radio_edenSetup";
+							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+								};
+							};
+						};
+						class Attribute9
+						{
+							property="zen_transform_widget_edenAllowAir";
+							expression="_this setVariable ['zen_transform_widget_edenAllowAir', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute10
+						{
+							property="zen_transform_widget_edenAllowStatic";
+							expression="_this setVariable ['zen_transform_widget_edenAllowStatic', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute11
+						{
+							property="pitch";
+							expression="_this setpitch _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="SCALAR";
+									value=0.98000002;
+								};
+							};
+						};
+						class Attribute12
+						{
+							property="TMF_assignGear_enabled";
+							expression="false";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute13
+						{
+							property="zen_transform_widget_edenAllowArmor";
+							expression="_this setVariable ['zen_transform_widget_edenAllowArmor', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute14
+						{
+							property="zen_transform_widget_edenAllowCar";
+							expression="_this setVariable ['zen_transform_widget_edenAllowCar', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute15
+						{
+							property="greenmag_main_MagSkillCoef";
+							expression="_this setVariable [""greenmag_main_MagSkillCoef"", parseNumber (_value toFixed 1), true]";
+							class Value
+							{
+								class data
+								{
+									singleType="SCALAR";
+									value=0.60000002;
+								};
+							};
+						};
+						class Attribute16
+						{
+							property="TMF_assignGear_full";
+							expression="[_this,  _value] call TMF_assignGear_fnc_helper";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[""mrt"",""player_loadout"",true]";
+								};
+							};
+						};
+						class Attribute17
+						{
+							property="TMF_Channellist";
+							expression="_this setVariable ['TMF_Channellist',_value,true];";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[14]";
+								};
+							};
+						};
+						nAttributes=18;
 					};
 				};
 				class Item1
@@ -64582,7 +64966,7 @@ class Mission
 					dataType="Object";
 					class PositionInfo
 					{
-						position[]={193.26193,5.0014391,517.01062};
+						position[]={193.26199,5.0014391,517.01099};
 						angles[]={0,1.575212,0};
 					};
 					side="East";
@@ -64601,32 +64985,6 @@ class Mission
 					{
 						class Attribute0
 						{
-							property="TMF_SpecialistMarker";
-							expression="_this setVariable ['TMF_SpecialistMarker',_value,true];";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="["""",""""]";
-								};
-							};
-						};
-						class Attribute1
-						{
-							property="greenmag_main_MagSkillCoef";
-							expression="_this setVariable [""greenmag_main_MagSkillCoef"", parseNumber (_value toFixed 1), true]";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=0.60000002;
-								};
-							};
-						};
-						class Attribute2
-						{
 							property="TMF_assignGear_faction";
 							expression="false";
 							class Value
@@ -64634,14 +64992,14 @@ class Mission
 								class data
 								{
 									singleType="STRING";
-									value="rats";
+									value="player_loadout";
 								};
 							};
 						};
-						class Attribute3
+						class Attribute1
 						{
-							property="TMF_assignGear_enabled";
-							expression="false";
+							property="zen_transform_widget_edenAllowUav";
+							expression="_this setVariable ['zen_transform_widget_edenAllowUav', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
 							class Value
 							{
 								class data
@@ -64651,72 +65009,7 @@ class Mission
 								};
 							};
 						};
-						class Attribute4
-						{
-							property="acre_sys_radio_edenSetup";
-							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
-								};
-							};
-						};
-						class Attribute5
-						{
-							property="TMF_Channellist";
-							expression="_this setVariable ['TMF_Channellist',_value,true];";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[]";
-								};
-							};
-						};
-						class Attribute6
-						{
-							property="pitch";
-							expression="_this setpitch _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=0.98000002;
-								};
-							};
-						};
-						class Attribute7
-						{
-							property="speaker";
-							expression="_this setspeaker _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="Male05ENG";
-								};
-							};
-						};
-						class Attribute8
-						{
-							property="TMF_assignGear_full";
-							expression="[_this,  _value] call TMF_assignGear_fnc_helper";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[""amrt"",""rats"",true]";
-								};
-							};
-						};
-						class Attribute9
+						class Attribute2
 						{
 							property="TMF_assignGear_role";
 							expression="false";
@@ -64729,7 +65022,202 @@ class Mission
 								};
 							};
 						};
-						nAttributes=10;
+						class Attribute3
+						{
+							property="face";
+							expression="_this setface _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="Face64";
+								};
+							};
+						};
+						class Attribute4
+						{
+							property="zen_transform_widget_edenAllowMan";
+							expression="_this setVariable ['zen_transform_widget_edenAllowMan', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute5
+						{
+							property="speaker";
+							expression="_this setspeaker _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="Male05ENG";
+								};
+							};
+						};
+						class Attribute6
+						{
+							property="zen_transform_widget_edenAllowShip";
+							expression="_this setVariable ['zen_transform_widget_edenAllowShip', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute7
+						{
+							property="TMF_SpecialistMarker";
+							expression="_this setVariable ['TMF_SpecialistMarker',_value,true];";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="["""",""""]";
+								};
+							};
+						};
+						class Attribute8
+						{
+							property="acre_sys_radio_edenSetup";
+							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+								};
+							};
+						};
+						class Attribute9
+						{
+							property="zen_transform_widget_edenAllowAir";
+							expression="_this setVariable ['zen_transform_widget_edenAllowAir', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute10
+						{
+							property="zen_transform_widget_edenAllowStatic";
+							expression="_this setVariable ['zen_transform_widget_edenAllowStatic', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute11
+						{
+							property="pitch";
+							expression="_this setpitch _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="SCALAR";
+									value=0.98000002;
+								};
+							};
+						};
+						class Attribute12
+						{
+							property="TMF_assignGear_enabled";
+							expression="false";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute13
+						{
+							property="zen_transform_widget_edenAllowArmor";
+							expression="_this setVariable ['zen_transform_widget_edenAllowArmor', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute14
+						{
+							property="zen_transform_widget_edenAllowCar";
+							expression="_this setVariable ['zen_transform_widget_edenAllowCar', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute15
+						{
+							property="greenmag_main_MagSkillCoef";
+							expression="_this setVariable [""greenmag_main_MagSkillCoef"", parseNumber (_value toFixed 1), true]";
+							class Value
+							{
+								class data
+								{
+									singleType="SCALAR";
+									value=0.60000002;
+								};
+							};
+						};
+						class Attribute16
+						{
+							property="TMF_assignGear_full";
+							expression="[_this,  _value] call TMF_assignGear_fnc_helper";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[""amrt"",""player_loadout"",true]";
+								};
+							};
+						};
+						class Attribute17
+						{
+							property="TMF_Channellist";
+							expression="_this setVariable ['TMF_Channellist',_value,true];";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[]";
+								};
+							};
+						};
+						nAttributes=18;
 					};
 				};
 			};
@@ -66700,51 +67188,22 @@ class Mission
 					dataType="Object";
 					class PositionInfo
 					{
-						position[]={141.21666,5.0014391,529.3183};
-						angles[]={0,1.6624959,0};
+						position[]={141.5,5.0014391,529.92499};
+						angles[]={0,1.5464665,0};
 					};
 					side="East";
-					flags=5;
+					flags=4;
 					class Attributes
 					{
-						rank="CORPORAL";
+						rank="SERGEANT";
 						description="Pathfinder Machinegunner";
 						isPlayable=1;
-						class Inventory
-						{
-						};
 					};
-					id=61668;
-					type="B_recon_F";
+					id=62143;
+					type="B_recon_exp_F";
 					class CustomAttributes
 					{
 						class Attribute0
-						{
-							property="TMF_SpecialistMarker";
-							expression="_this setVariable ['TMF_SpecialistMarker',_value,true];";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="["""",""""]";
-								};
-							};
-						};
-						class Attribute1
-						{
-							property="greenmag_main_MagSkillCoef";
-							expression="_this setVariable [""greenmag_main_MagSkillCoef"", parseNumber (_value toFixed 1), true]";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=0.60000002;
-								};
-							};
-						};
-						class Attribute2
 						{
 							property="TMF_assignGear_faction";
 							expression="false";
@@ -66757,10 +67216,10 @@ class Mission
 								};
 							};
 						};
-						class Attribute3
+						class Attribute1
 						{
-							property="TMF_assignGear_enabled";
-							expression="false";
+							property="zen_transform_widget_edenAllowUav";
+							expression="_this setVariable ['zen_transform_widget_edenAllowUav', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
 							class Value
 							{
 								class data
@@ -66770,33 +67229,20 @@ class Mission
 								};
 							};
 						};
-						class Attribute4
+						class Attribute2
 						{
-							property="acre_sys_radio_edenSetup";
-							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+							property="TMF_assignGear_role";
+							expression="false";
 							class Value
 							{
 								class data
 								{
 									singleType="STRING";
-									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+									value="sfar";
 								};
 							};
 						};
-						class Attribute5
-						{
-							property="ace_isEngineer";
-							expression="if !(_value == ([0, 1] select (_this getUnitTrait 'engineer')) || {_value == -1}) then {_this setVariable ['ace_isEngineer', _value, true]}";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=1;
-								};
-							};
-						};
-						class Attribute6
+						class Attribute3
 						{
 							property="face";
 							expression="_this setface _value;";
@@ -66809,33 +67255,20 @@ class Mission
 								};
 							};
 						};
-						class Attribute7
+						class Attribute4
 						{
-							property="TMF_Channellist";
-							expression="_this setVariable ['TMF_Channellist',_value,true];";
+							property="zen_transform_widget_edenAllowMan";
+							expression="_this setVariable ['zen_transform_widget_edenAllowMan', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
 							class Value
 							{
 								class data
 								{
-									singleType="STRING";
-									value="[]";
+									singleType="BOOL";
+									value=1;
 								};
 							};
 						};
-						class Attribute8
-						{
-							property="pitch";
-							expression="_this setpitch _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=1.02;
-								};
-							};
-						};
-						class Attribute9
+						class Attribute5
 						{
 							property="speaker";
 							expression="_this setspeaker _value;";
@@ -66844,11 +67277,128 @@ class Mission
 								class data
 								{
 									singleType="STRING";
-									value="Male02ENG";
+									value="Male10ENG";
+								};
+							};
+						};
+						class Attribute6
+						{
+							property="zen_transform_widget_edenAllowShip";
+							expression="_this setVariable ['zen_transform_widget_edenAllowShip', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute7
+						{
+							property="TMF_SpecialistMarker";
+							expression="_this setVariable ['TMF_SpecialistMarker',_value,true];";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="["""",""""]";
+								};
+							};
+						};
+						class Attribute8
+						{
+							property="acre_sys_radio_edenSetup";
+							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+								};
+							};
+						};
+						class Attribute9
+						{
+							property="zen_transform_widget_edenAllowAir";
+							expression="_this setVariable ['zen_transform_widget_edenAllowAir', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
 								};
 							};
 						};
 						class Attribute10
+						{
+							property="zen_transform_widget_edenAllowStatic";
+							expression="_this setVariable ['zen_transform_widget_edenAllowStatic', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute11
+						{
+							property="pitch";
+							expression="_this setpitch _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="SCALAR";
+									value=1.01;
+								};
+							};
+						};
+						class Attribute12
+						{
+							property="TMF_assignGear_enabled";
+							expression="false";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute13
+						{
+							property="zen_transform_widget_edenAllowArmor";
+							expression="_this setVariable ['zen_transform_widget_edenAllowArmor', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute14
+						{
+							property="zen_transform_widget_edenAllowCar";
+							expression="_this setVariable ['zen_transform_widget_edenAllowCar', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute15
 						{
 							property="TMF_assignGear_full";
 							expression="[_this,  _value] call TMF_assignGear_fnc_helper";
@@ -66857,24 +67407,11 @@ class Mission
 								class data
 								{
 									singleType="STRING";
-									value="[""sfbreacher"",""player_loadout"",true]";
+									value="[""sfar"",""player_loadout"",true]";
 								};
 							};
 						};
-						class Attribute11
-						{
-							property="TMF_assignGear_role";
-							expression="false";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="sfbreacher";
-								};
-							};
-						};
-						nAttributes=12;
+						nAttributes=16;
 					};
 				};
 			};
@@ -107932,7 +108469,7 @@ class Mission
 					dataType="Object";
 					class PositionInfo
 					{
-						position[]={203.21765,5.0014391,246.4733};
+						position[]={203.218,5.0014391,246.47301};
 						angles[]={0,1.5967145,0};
 					};
 					side="Independent";
@@ -107953,32 +108490,6 @@ class Mission
 					{
 						class Attribute0
 						{
-							property="TMF_SpecialistMarker";
-							expression="_this setVariable ['TMF_SpecialistMarker',_value,true];";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="["""",""""]";
-								};
-							};
-						};
-						class Attribute1
-						{
-							property="greenmag_main_MagSkillCoef";
-							expression="_this setVariable [""greenmag_main_MagSkillCoef"", parseNumber (_value toFixed 1), true]";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=0.60000002;
-								};
-							};
-						};
-						class Attribute2
-						{
 							property="TMF_assignGear_faction";
 							expression="false";
 							class Value
@@ -107990,10 +108501,10 @@ class Mission
 								};
 							};
 						};
-						class Attribute3
+						class Attribute1
 						{
-							property="TMF_assignGear_enabled";
-							expression="false";
+							property="zen_transform_widget_edenAllowUav";
+							expression="_this setVariable ['zen_transform_widget_edenAllowUav', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
 							class Value
 							{
 								class data
@@ -108003,98 +108514,7 @@ class Mission
 								};
 							};
 						};
-						class Attribute4
-						{
-							property="acre_sys_radio_edenSetup";
-							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
-								};
-							};
-						};
-						class Attribute5
-						{
-							property="ace_isEngineer";
-							expression="if !(_value == ([0, 1] select (_this getUnitTrait 'engineer')) || {_value == -1}) then {_this setVariable ['ace_isEngineer', _value, true]}";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=1;
-								};
-							};
-						};
-						class Attribute6
-						{
-							property="face";
-							expression="_this setface _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="";
-								};
-							};
-						};
-						class Attribute7
-						{
-							property="TMF_Channellist";
-							expression="_this setVariable ['TMF_Channellist',_value,true];";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[]";
-								};
-							};
-						};
-						class Attribute8
-						{
-							property="pitch";
-							expression="_this setpitch _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=1.01;
-								};
-							};
-						};
-						class Attribute9
-						{
-							property="speaker";
-							expression="_this setspeaker _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="Male10ENG";
-								};
-							};
-						};
-						class Attribute10
-						{
-							property="TMF_assignGear_full";
-							expression="[_this,  _value] call TMF_assignGear_fnc_helper";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[""isr"",""player_loadout"",true]";
-								};
-							};
-						};
-						class Attribute11
+						class Attribute2
 						{
 							property="TMF_assignGear_role";
 							expression="false";
@@ -108107,7 +108527,215 @@ class Mission
 								};
 							};
 						};
-						nAttributes=12;
+						class Attribute3
+						{
+							property="face";
+							expression="_this setface _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="";
+								};
+							};
+						};
+						class Attribute4
+						{
+							property="zen_transform_widget_edenAllowMan";
+							expression="_this setVariable ['zen_transform_widget_edenAllowMan', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute5
+						{
+							property="speaker";
+							expression="_this setspeaker _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="Male10ENG";
+								};
+							};
+						};
+						class Attribute6
+						{
+							property="zen_transform_widget_edenAllowShip";
+							expression="_this setVariable ['zen_transform_widget_edenAllowShip', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute7
+						{
+							property="TMF_SpecialistMarker";
+							expression="_this setVariable ['TMF_SpecialistMarker',_value,true];";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="["""",""""]";
+								};
+							};
+						};
+						class Attribute8
+						{
+							property="acre_sys_radio_edenSetup";
+							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+								};
+							};
+						};
+						class Attribute9
+						{
+							property="zen_transform_widget_edenAllowAir";
+							expression="_this setVariable ['zen_transform_widget_edenAllowAir', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute10
+						{
+							property="zen_transform_widget_edenAllowStatic";
+							expression="_this setVariable ['zen_transform_widget_edenAllowStatic', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute11
+						{
+							property="pitch";
+							expression="_this setpitch _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="SCALAR";
+									value=1.01;
+								};
+							};
+						};
+						class Attribute12
+						{
+							property="TMF_assignGear_enabled";
+							expression="false";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute13
+						{
+							property="zen_transform_widget_edenAllowArmor";
+							expression="_this setVariable ['zen_transform_widget_edenAllowArmor', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute14
+						{
+							property="zen_transform_widget_edenAllowCar";
+							expression="_this setVariable ['zen_transform_widget_edenAllowCar', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute15
+						{
+							property="greenmag_main_MagSkillCoef";
+							expression="_this setVariable [""greenmag_main_MagSkillCoef"", parseNumber (_value toFixed 1), true]";
+							class Value
+							{
+								class data
+								{
+									singleType="SCALAR";
+									value=0.60000002;
+								};
+							};
+						};
+						class Attribute16
+						{
+							property="TMF_assignGear_full";
+							expression="[_this,  _value] call TMF_assignGear_fnc_helper";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[""isr"",""player_loadout"",true]";
+								};
+							};
+						};
+						class Attribute17
+						{
+							property="TMF_Channellist";
+							expression="_this setVariable ['TMF_Channellist',_value,true];";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[]";
+								};
+							};
+						};
+						class Attribute18
+						{
+							property="ace_isEngineer";
+							expression="if !(_value == ([0, 1] select (_this getUnitTrait 'engineer')) || {_value == -1}) then {_this setVariable ['ace_isEngineer', _value, true]}";
+							class Value
+							{
+								class data
+								{
+									singleType="SCALAR";
+									value=1;
+								};
+							};
+						};
+						nAttributes=19;
 					};
 				};
 			};
@@ -108171,7 +108799,7 @@ class Mission
 					dataType="Object";
 					class PositionInfo
 					{
-						position[]={200.7175,5.0014391,210.22304};
+						position[]={200.717,5.0014391,210.22301};
 						angles[]={0,1.5667471,0};
 					};
 					side="Independent";
@@ -108191,32 +108819,6 @@ class Mission
 					{
 						class Attribute0
 						{
-							property="TMF_SpecialistMarker";
-							expression="_this setVariable ['TMF_SpecialistMarker',_value,true];";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="["""",""""]";
-								};
-							};
-						};
-						class Attribute1
-						{
-							property="greenmag_main_MagSkillCoef";
-							expression="_this setVariable [""greenmag_main_MagSkillCoef"", parseNumber (_value toFixed 1), true]";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=0.60000002;
-								};
-							};
-						};
-						class Attribute2
-						{
 							property="TMF_assignGear_faction";
 							expression="false";
 							class Value
@@ -108224,14 +108826,14 @@ class Mission
 								class data
 								{
 									singleType="STRING";
-									value="rats";
+									value="player_loadout";
 								};
 							};
 						};
-						class Attribute3
+						class Attribute1
 						{
-							property="TMF_assignGear_enabled";
-							expression="false";
+							property="zen_transform_widget_edenAllowUav";
+							expression="_this setVariable ['zen_transform_widget_edenAllowUav', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
 							class Value
 							{
 								class data
@@ -108241,85 +108843,7 @@ class Mission
 								};
 							};
 						};
-						class Attribute4
-						{
-							property="acre_sys_radio_edenSetup";
-							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
-								};
-							};
-						};
-						class Attribute5
-						{
-							property="face";
-							expression="_this setface _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="Barklem";
-								};
-							};
-						};
-						class Attribute6
-						{
-							property="TMF_Channellist";
-							expression="_this setVariable ['TMF_Channellist',_value,true];";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[14]";
-								};
-							};
-						};
-						class Attribute7
-						{
-							property="pitch";
-							expression="_this setpitch _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=0.98000002;
-								};
-							};
-						};
-						class Attribute8
-						{
-							property="speaker";
-							expression="_this setspeaker _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="Male02ENG";
-								};
-							};
-						};
-						class Attribute9
-						{
-							property="TMF_assignGear_full";
-							expression="[_this,  _value] call TMF_assignGear_fnc_helper";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[""mrt"",""rats"",true]";
-								};
-							};
-						};
-						class Attribute10
+						class Attribute2
 						{
 							property="TMF_assignGear_role";
 							expression="false";
@@ -108332,7 +108856,202 @@ class Mission
 								};
 							};
 						};
-						nAttributes=11;
+						class Attribute3
+						{
+							property="face";
+							expression="_this setface _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="Barklem";
+								};
+							};
+						};
+						class Attribute4
+						{
+							property="zen_transform_widget_edenAllowMan";
+							expression="_this setVariable ['zen_transform_widget_edenAllowMan', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute5
+						{
+							property="speaker";
+							expression="_this setspeaker _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="Male02ENG";
+								};
+							};
+						};
+						class Attribute6
+						{
+							property="zen_transform_widget_edenAllowShip";
+							expression="_this setVariable ['zen_transform_widget_edenAllowShip', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute7
+						{
+							property="TMF_SpecialistMarker";
+							expression="_this setVariable ['TMF_SpecialistMarker',_value,true];";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="["""",""""]";
+								};
+							};
+						};
+						class Attribute8
+						{
+							property="acre_sys_radio_edenSetup";
+							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+								};
+							};
+						};
+						class Attribute9
+						{
+							property="zen_transform_widget_edenAllowAir";
+							expression="_this setVariable ['zen_transform_widget_edenAllowAir', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute10
+						{
+							property="zen_transform_widget_edenAllowStatic";
+							expression="_this setVariable ['zen_transform_widget_edenAllowStatic', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute11
+						{
+							property="pitch";
+							expression="_this setpitch _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="SCALAR";
+									value=0.98000002;
+								};
+							};
+						};
+						class Attribute12
+						{
+							property="TMF_assignGear_enabled";
+							expression="false";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute13
+						{
+							property="zen_transform_widget_edenAllowArmor";
+							expression="_this setVariable ['zen_transform_widget_edenAllowArmor', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute14
+						{
+							property="zen_transform_widget_edenAllowCar";
+							expression="_this setVariable ['zen_transform_widget_edenAllowCar', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute15
+						{
+							property="greenmag_main_MagSkillCoef";
+							expression="_this setVariable [""greenmag_main_MagSkillCoef"", parseNumber (_value toFixed 1), true]";
+							class Value
+							{
+								class data
+								{
+									singleType="SCALAR";
+									value=0.60000002;
+								};
+							};
+						};
+						class Attribute16
+						{
+							property="TMF_assignGear_full";
+							expression="[_this,  _value] call TMF_assignGear_fnc_helper";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[""mrt"",""player_loadout"",true]";
+								};
+							};
+						};
+						class Attribute17
+						{
+							property="TMF_Channellist";
+							expression="_this setVariable ['TMF_Channellist',_value,true];";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[14]";
+								};
+							};
+						};
+						nAttributes=18;
 					};
 				};
 				class Item1
@@ -108340,7 +109059,7 @@ class Mission
 					dataType="Object";
 					class PositionInfo
 					{
-						position[]={200.7175,5.0014391,208.09804};
+						position[]={200.717,5.0014391,208.09801};
 						angles[]={0,1.5667471,0};
 					};
 					side="Independent";
@@ -108359,32 +109078,6 @@ class Mission
 					{
 						class Attribute0
 						{
-							property="TMF_SpecialistMarker";
-							expression="_this setVariable ['TMF_SpecialistMarker',_value,true];";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="["""",""""]";
-								};
-							};
-						};
-						class Attribute1
-						{
-							property="greenmag_main_MagSkillCoef";
-							expression="_this setVariable [""greenmag_main_MagSkillCoef"", parseNumber (_value toFixed 1), true]";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=0.60000002;
-								};
-							};
-						};
-						class Attribute2
-						{
 							property="TMF_assignGear_faction";
 							expression="false";
 							class Value
@@ -108392,14 +109085,14 @@ class Mission
 								class data
 								{
 									singleType="STRING";
-									value="rats";
+									value="player_loadout";
 								};
 							};
 						};
-						class Attribute3
+						class Attribute1
 						{
-							property="TMF_assignGear_enabled";
-							expression="false";
+							property="zen_transform_widget_edenAllowUav";
+							expression="_this setVariable ['zen_transform_widget_edenAllowUav', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
 							class Value
 							{
 								class data
@@ -108409,72 +109102,7 @@ class Mission
 								};
 							};
 						};
-						class Attribute4
-						{
-							property="acre_sys_radio_edenSetup";
-							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
-								};
-							};
-						};
-						class Attribute5
-						{
-							property="TMF_Channellist";
-							expression="_this setVariable ['TMF_Channellist',_value,true];";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[]";
-								};
-							};
-						};
-						class Attribute6
-						{
-							property="pitch";
-							expression="_this setpitch _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=0.98000002;
-								};
-							};
-						};
-						class Attribute7
-						{
-							property="speaker";
-							expression="_this setspeaker _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="Male05ENG";
-								};
-							};
-						};
-						class Attribute8
-						{
-							property="TMF_assignGear_full";
-							expression="[_this,  _value] call TMF_assignGear_fnc_helper";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[""amrt"",""rats"",true]";
-								};
-							};
-						};
-						class Attribute9
+						class Attribute2
 						{
 							property="TMF_assignGear_role";
 							expression="false";
@@ -108487,7 +109115,202 @@ class Mission
 								};
 							};
 						};
-						nAttributes=10;
+						class Attribute3
+						{
+							property="face";
+							expression="_this setface _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="Face04_BAF";
+								};
+							};
+						};
+						class Attribute4
+						{
+							property="zen_transform_widget_edenAllowMan";
+							expression="_this setVariable ['zen_transform_widget_edenAllowMan', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute5
+						{
+							property="speaker";
+							expression="_this setspeaker _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="Male05ENG";
+								};
+							};
+						};
+						class Attribute6
+						{
+							property="zen_transform_widget_edenAllowShip";
+							expression="_this setVariable ['zen_transform_widget_edenAllowShip', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute7
+						{
+							property="TMF_SpecialistMarker";
+							expression="_this setVariable ['TMF_SpecialistMarker',_value,true];";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="["""",""""]";
+								};
+							};
+						};
+						class Attribute8
+						{
+							property="acre_sys_radio_edenSetup";
+							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+								};
+							};
+						};
+						class Attribute9
+						{
+							property="zen_transform_widget_edenAllowAir";
+							expression="_this setVariable ['zen_transform_widget_edenAllowAir', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute10
+						{
+							property="zen_transform_widget_edenAllowStatic";
+							expression="_this setVariable ['zen_transform_widget_edenAllowStatic', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute11
+						{
+							property="pitch";
+							expression="_this setpitch _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="SCALAR";
+									value=0.98000002;
+								};
+							};
+						};
+						class Attribute12
+						{
+							property="TMF_assignGear_enabled";
+							expression="false";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute13
+						{
+							property="zen_transform_widget_edenAllowArmor";
+							expression="_this setVariable ['zen_transform_widget_edenAllowArmor', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute14
+						{
+							property="zen_transform_widget_edenAllowCar";
+							expression="_this setVariable ['zen_transform_widget_edenAllowCar', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute15
+						{
+							property="greenmag_main_MagSkillCoef";
+							expression="_this setVariable [""greenmag_main_MagSkillCoef"", parseNumber (_value toFixed 1), true]";
+							class Value
+							{
+								class data
+								{
+									singleType="SCALAR";
+									value=0.60000002;
+								};
+							};
+						};
+						class Attribute16
+						{
+							property="TMF_assignGear_full";
+							expression="[_this,  _value] call TMF_assignGear_fnc_helper";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[""amrt"",""player_loadout"",true]";
+								};
+							};
+						};
+						class Attribute17
+						{
+							property="TMF_Channellist";
+							expression="_this setVariable ['TMF_Channellist',_value,true];";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[]";
+								};
+							};
+						};
+						nAttributes=18;
 					};
 				};
 			};
@@ -110053,292 +110876,6 @@ class Mission
 					dataType="Object";
 					class PositionInfo
 					{
-						position[]={149.88,5.0014391,213.347};
-						angles[]={0,1.5667471,0};
-					};
-					side="Independent";
-					flags=5;
-					class Attributes
-					{
-						rank="MAJOR";
-						description="Pathfinder Medic";
-						isPlayable=1;
-						class Inventory
-						{
-						};
-					};
-					id=61957;
-					type="B_recon_TL_F";
-					class CustomAttributes
-					{
-						class Attribute0
-						{
-							property="TMF_assignGear_faction";
-							expression="false";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="player_loadout";
-								};
-							};
-						};
-						class Attribute1
-						{
-							property="zen_transform_widget_edenAllowUav";
-							expression="_this setVariable ['zen_transform_widget_edenAllowUav', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
-							class Value
-							{
-								class data
-								{
-									singleType="BOOL";
-									value=1;
-								};
-							};
-						};
-						class Attribute2
-						{
-							property="TMF_assignGear_role";
-							expression="false";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="sfmed";
-								};
-							};
-						};
-						class Attribute3
-						{
-							property="face";
-							expression="_this setface _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="";
-								};
-							};
-						};
-						class Attribute4
-						{
-							property="zen_transform_widget_edenAllowMan";
-							expression="_this setVariable ['zen_transform_widget_edenAllowMan', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
-							class Value
-							{
-								class data
-								{
-									singleType="BOOL";
-									value=1;
-								};
-							};
-						};
-						class Attribute5
-						{
-							property="speaker";
-							expression="_this setspeaker _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="Male02ENG";
-								};
-							};
-						};
-						class Attribute6
-						{
-							property="zen_transform_widget_edenAllowShip";
-							expression="_this setVariable ['zen_transform_widget_edenAllowShip', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
-							class Value
-							{
-								class data
-								{
-									singleType="BOOL";
-									value=1;
-								};
-							};
-						};
-						class Attribute7
-						{
-							property="TMF_SpecialistMarker";
-							expression="_this setVariable ['TMF_SpecialistMarker',_value,true];";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="["""",""""]";
-								};
-							};
-						};
-						class Attribute8
-						{
-							property="acre_sys_radio_edenSetup";
-							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
-								};
-							};
-						};
-						class Attribute9
-						{
-							property="zen_transform_widget_edenAllowAir";
-							expression="_this setVariable ['zen_transform_widget_edenAllowAir', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
-							class Value
-							{
-								class data
-								{
-									singleType="BOOL";
-									value=1;
-								};
-							};
-						};
-						class Attribute10
-						{
-							property="zen_transform_widget_edenAllowStatic";
-							expression="_this setVariable ['zen_transform_widget_edenAllowStatic', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
-							class Value
-							{
-								class data
-								{
-									singleType="BOOL";
-									value=1;
-								};
-							};
-						};
-						class Attribute11
-						{
-							property="threshold";
-							expression="if (_value >= 0.1) then {_this setVariable [""diw_armor_plates_main_maxHp"", _value, true]}";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=0;
-								};
-							};
-						};
-						class Attribute12
-						{
-							property="pitch";
-							expression="_this setpitch _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=1.03;
-								};
-							};
-						};
-						class Attribute13
-						{
-							property="TMF_assignGear_enabled";
-							expression="false";
-							class Value
-							{
-								class data
-								{
-									singleType="BOOL";
-									value=1;
-								};
-							};
-						};
-						class Attribute14
-						{
-							property="zen_transform_widget_edenAllowArmor";
-							expression="_this setVariable ['zen_transform_widget_edenAllowArmor', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
-							class Value
-							{
-								class data
-								{
-									singleType="BOOL";
-									value=1;
-								};
-							};
-						};
-						class Attribute15
-						{
-							property="zen_transform_widget_edenAllowCar";
-							expression="_this setVariable ['zen_transform_widget_edenAllowCar', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
-							class Value
-							{
-								class data
-								{
-									singleType="BOOL";
-									value=1;
-								};
-							};
-						};
-						class Attribute16
-						{
-							property="greenmag_main_MagSkillCoef";
-							expression="_this setVariable [""greenmag_main_MagSkillCoef"", parseNumber (_value toFixed 1), true]";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=0.60000002;
-								};
-							};
-						};
-						class Attribute17
-						{
-							property="TMF_assignGear_full";
-							expression="[_this,  _value] call TMF_assignGear_fnc_helper";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[""sfmed"",""player_loadout"",true]";
-								};
-							};
-						};
-						class Attribute18
-						{
-							property="TMF_Channellist";
-							expression="_this setVariable ['TMF_Channellist',_value,true];";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[]";
-								};
-							};
-						};
-						class Attribute19
-						{
-							property="ace_isEngineer";
-							expression="if !(_value == ([0, 1] select (_this getUnitTrait 'engineer')) || {_value == -1}) then {_this setVariable ['ace_isEngineer', _value, true]}";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=1;
-								};
-							};
-						};
-						nAttributes=20;
-					};
-				};
-				class Item2
-				{
-					dataType="Object";
-					class PositionInfo
-					{
 						position[]={148.42599,5.0014391,216.01201};
 						angles[]={0,1.5667471,0};
 					};
@@ -110622,27 +111159,24 @@ class Mission
 						nAttributes=20;
 					};
 				};
-				class Item3
+				class Item2
 				{
 					dataType="Object";
 					class PositionInfo
 					{
-						position[]={150.12399,5.0014391,217.576};
-						angles[]={0,1.5667471,0};
+						position[]={150.5,5.0014391,218.05};
+						angles[]={0,1.5464665,0};
 					};
 					side="Independent";
-					flags=5;
+					flags=4;
 					class Attributes
 					{
-						rank="MAJOR";
+						rank="SERGEANT";
 						description="Pathfinder Machinegunner";
 						isPlayable=1;
-						class Inventory
-						{
-						};
 					};
-					id=61959;
-					type="B_recon_TL_F";
+					id=62141;
+					type="B_recon_exp_F";
 					class CustomAttributes
 					{
 						class Attribute0
@@ -110719,7 +111253,7 @@ class Mission
 								class data
 								{
 									singleType="STRING";
-									value="Male02ENG";
+									value="Male10ENG";
 								};
 							};
 						};
@@ -110790,19 +111324,6 @@ class Mission
 						};
 						class Attribute11
 						{
-							property="threshold";
-							expression="if (_value >= 0.1) then {_this setVariable [""diw_armor_plates_main_maxHp"", _value, true]}";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=0;
-								};
-							};
-						};
-						class Attribute12
-						{
 							property="pitch";
 							expression="_this setpitch _value;";
 							class Value
@@ -110810,11 +111331,11 @@ class Mission
 								class data
 								{
 									singleType="SCALAR";
-									value=1.03;
+									value=1.01;
 								};
 							};
 						};
-						class Attribute13
+						class Attribute12
 						{
 							property="TMF_assignGear_enabled";
 							expression="false";
@@ -110827,7 +111348,7 @@ class Mission
 								};
 							};
 						};
-						class Attribute14
+						class Attribute13
 						{
 							property="zen_transform_widget_edenAllowArmor";
 							expression="_this setVariable ['zen_transform_widget_edenAllowArmor', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
@@ -110840,7 +111361,7 @@ class Mission
 								};
 							};
 						};
-						class Attribute15
+						class Attribute14
 						{
 							property="zen_transform_widget_edenAllowCar";
 							expression="_this setVariable ['zen_transform_widget_edenAllowCar', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
@@ -110853,20 +111374,7 @@ class Mission
 								};
 							};
 						};
-						class Attribute16
-						{
-							property="greenmag_main_MagSkillCoef";
-							expression="_this setVariable [""greenmag_main_MagSkillCoef"", parseNumber (_value toFixed 1), true]";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=0.60000002;
-								};
-							};
-						};
-						class Attribute17
+						class Attribute15
 						{
 							property="TMF_assignGear_full";
 							expression="[_this,  _value] call TMF_assignGear_fnc_helper";
@@ -110879,33 +111387,238 @@ class Mission
 								};
 							};
 						};
-						class Attribute18
+						nAttributes=16;
+					};
+				};
+				class Item3
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={150.125,5.0014391,213.3};
+						angles[]={0,1.5464665,0};
+					};
+					side="Independent";
+					flags=4;
+					class Attributes
+					{
+						rank="SERGEANT";
+						description="Pathfinder Medic";
+						isPlayable=1;
+					};
+					id=62146;
+					type="B_recon_medic_F";
+					class CustomAttributes
+					{
+						class Attribute0
 						{
-							property="TMF_Channellist";
-							expression="_this setVariable ['TMF_Channellist',_value,true];";
+							property="TMF_assignGear_faction";
+							expression="false";
 							class Value
 							{
 								class data
 								{
 									singleType="STRING";
-									value="[]";
+									value="player_loadout";
 								};
 							};
 						};
-						class Attribute19
+						class Attribute1
 						{
-							property="ace_isEngineer";
-							expression="if !(_value == ([0, 1] select (_this getUnitTrait 'engineer')) || {_value == -1}) then {_this setVariable ['ace_isEngineer', _value, true]}";
+							property="zen_transform_widget_edenAllowUav";
+							expression="_this setVariable ['zen_transform_widget_edenAllowUav', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute2
+						{
+							property="TMF_assignGear_role";
+							expression="false";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="sfmed";
+								};
+							};
+						};
+						class Attribute3
+						{
+							property="face";
+							expression="_this setface _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="";
+								};
+							};
+						};
+						class Attribute4
+						{
+							property="zen_transform_widget_edenAllowMan";
+							expression="_this setVariable ['zen_transform_widget_edenAllowMan', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute5
+						{
+							property="speaker";
+							expression="_this setspeaker _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="Male10ENG";
+								};
+							};
+						};
+						class Attribute6
+						{
+							property="zen_transform_widget_edenAllowShip";
+							expression="_this setVariable ['zen_transform_widget_edenAllowShip', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute7
+						{
+							property="TMF_SpecialistMarker";
+							expression="_this setVariable ['TMF_SpecialistMarker',_value,true];";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="["""",""""]";
+								};
+							};
+						};
+						class Attribute8
+						{
+							property="acre_sys_radio_edenSetup";
+							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+								};
+							};
+						};
+						class Attribute9
+						{
+							property="zen_transform_widget_edenAllowAir";
+							expression="_this setVariable ['zen_transform_widget_edenAllowAir', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute10
+						{
+							property="zen_transform_widget_edenAllowStatic";
+							expression="_this setVariable ['zen_transform_widget_edenAllowStatic', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute11
+						{
+							property="pitch";
+							expression="_this setpitch _value;";
 							class Value
 							{
 								class data
 								{
 									singleType="SCALAR";
+									value=1.01;
+								};
+							};
+						};
+						class Attribute12
+						{
+							property="TMF_assignGear_enabled";
+							expression="false";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
 									value=1;
 								};
 							};
 						};
-						nAttributes=20;
+						class Attribute13
+						{
+							property="zen_transform_widget_edenAllowArmor";
+							expression="_this setVariable ['zen_transform_widget_edenAllowArmor', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute14
+						{
+							property="zen_transform_widget_edenAllowCar";
+							expression="_this setVariable ['zen_transform_widget_edenAllowCar', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute15
+						{
+							property="TMF_assignGear_full";
+							expression="[_this,  _value] call TMF_assignGear_fnc_helper";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[""sfmed"",""player_loadout"",true]";
+								};
+							};
+						};
+						nAttributes=16;
 					};
 				};
 			};
@@ -129635,7 +130348,7 @@ class Mission
 					dataType="Object";
 					class PositionInfo
 					{
-						position[]={206.71765,5.0014391,229.97328};
+						position[]={206.718,5.0014391,229.97301};
 						angles[]={0,1.5667471,0};
 					};
 					side="Independent";
@@ -129747,31 +130460,18 @@ class Mission
 					{
 						class Attribute0
 						{
-							property="TMF_SpecialistMarker";
-							expression="_this setVariable ['TMF_SpecialistMarker',_value,true];";
+							property="allowDamage";
+							expression="_this allowdamage _value;";
 							class Value
 							{
 								class data
 								{
-									singleType="STRING";
-									value="["""",""""]";
+									singleType="BOOL";
+									value=0;
 								};
 							};
 						};
 						class Attribute1
-						{
-							property="greenmag_main_MagSkillCoef";
-							expression="_this setVariable [""greenmag_main_MagSkillCoef"", parseNumber (_value toFixed 1), true]";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=1.4;
-								};
-							};
-						};
-						class Attribute2
 						{
 							property="TMF_assignGear_faction";
 							expression="false";
@@ -129784,111 +130484,20 @@ class Mission
 								};
 							};
 						};
+						class Attribute2
+						{
+							property="zen_transform_widget_edenAllowUav";
+							expression="_this setVariable ['zen_transform_widget_edenAllowUav', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
 						class Attribute3
-						{
-							property="TMF_assignGear_enabled";
-							expression="false";
-							class Value
-							{
-								class data
-								{
-									singleType="BOOL";
-									value=0;
-								};
-							};
-						};
-						class Attribute4
-						{
-							property="acre_sys_radio_edenSetup";
-							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
-								};
-							};
-						};
-						class Attribute5
-						{
-							property="allowDamage";
-							expression="_this allowdamage _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="BOOL";
-									value=0;
-								};
-							};
-						};
-						class Attribute6
-						{
-							property="face";
-							expression="_this setface _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="";
-								};
-							};
-						};
-						class Attribute7
-						{
-							property="greenmag_main_BeltSkillCoef";
-							expression="_this setVariable [""greenmag_main_BeltSkillCoef"", parseNumber (_value toFixed 1), true]";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=1.4;
-								};
-							};
-						};
-						class Attribute8
-						{
-							property="hideObject";
-							expression="if !(is3DEN) then {_this hideobjectglobal _value;};";
-							class Value
-							{
-								class data
-								{
-									singleType="BOOL";
-									value=0;
-								};
-							};
-						};
-						class Attribute9
-						{
-							property="pitch";
-							expression="_this setpitch _value;";
-							class Value
-							{
-								class data
-								{
-									singleType="SCALAR";
-									value=0.98000002;
-								};
-							};
-						};
-						class Attribute10
-						{
-							property="TMF_assignGear_full";
-							expression="[_this,  _value] call TMF_assignGear_fnc_helper";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="[""isr"",""player_loadout"",false]";
-								};
-							};
-						};
-						class Attribute11
 						{
 							property="TMF_assignGear_role";
 							expression="false";
@@ -129901,7 +130510,202 @@ class Mission
 								};
 							};
 						};
-						nAttributes=12;
+						class Attribute4
+						{
+							property="face";
+							expression="_this setface _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="";
+								};
+							};
+						};
+						class Attribute5
+						{
+							property="zen_transform_widget_edenAllowMan";
+							expression="_this setVariable ['zen_transform_widget_edenAllowMan', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute6
+						{
+							property="zen_transform_widget_edenAllowShip";
+							expression="_this setVariable ['zen_transform_widget_edenAllowShip', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute7
+						{
+							property="TMF_SpecialistMarker";
+							expression="_this setVariable ['TMF_SpecialistMarker',_value,true];";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="["""",""""]";
+								};
+							};
+						};
+						class Attribute8
+						{
+							property="acre_sys_radio_edenSetup";
+							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+								};
+							};
+						};
+						class Attribute9
+						{
+							property="zen_transform_widget_edenAllowAir";
+							expression="_this setVariable ['zen_transform_widget_edenAllowAir', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute10
+						{
+							property="zen_transform_widget_edenAllowStatic";
+							expression="_this setVariable ['zen_transform_widget_edenAllowStatic', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute11
+						{
+							property="hideObject";
+							expression="if !(is3DEN) then {_this hideobjectglobal _value;};";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=0;
+								};
+							};
+						};
+						class Attribute12
+						{
+							property="pitch";
+							expression="_this setpitch _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="SCALAR";
+									value=0.98000002;
+								};
+							};
+						};
+						class Attribute13
+						{
+							property="TMF_assignGear_enabled";
+							expression="false";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=0;
+								};
+							};
+						};
+						class Attribute14
+						{
+							property="zen_transform_widget_edenAllowArmor";
+							expression="_this setVariable ['zen_transform_widget_edenAllowArmor', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute15
+						{
+							property="greenmag_main_BeltSkillCoef";
+							expression="_this setVariable [""greenmag_main_BeltSkillCoef"", parseNumber (_value toFixed 1), true]";
+							class Value
+							{
+								class data
+								{
+									singleType="SCALAR";
+									value=1.4;
+								};
+							};
+						};
+						class Attribute16
+						{
+							property="zen_transform_widget_edenAllowCar";
+							expression="_this setVariable ['zen_transform_widget_edenAllowCar', _value]; [_this] call zen_transform_widget_fnc_applyEdenDetectionEngagementAttributes";
+							class Value
+							{
+								class data
+								{
+									singleType="BOOL";
+									value=1;
+								};
+							};
+						};
+						class Attribute17
+						{
+							property="greenmag_main_MagSkillCoef";
+							expression="_this setVariable [""greenmag_main_MagSkillCoef"", parseNumber (_value toFixed 1), true]";
+							class Value
+							{
+								class data
+								{
+									singleType="SCALAR";
+									value=1.4;
+								};
+							};
+						};
+						class Attribute18
+						{
+							property="TMF_assignGear_full";
+							expression="[_this,  _value] call TMF_assignGear_fnc_helper";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[""isr"",""player_loadout"",false]";
+								};
+							};
+						};
+						nAttributes=19;
 					};
 				};
 			};
